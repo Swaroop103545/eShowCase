@@ -9,15 +9,22 @@ import {
 import { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import { COLORS } from "../../helpers/colors";
 import { scale } from "../../helpers/scale";
-import Ionicons from "react-native-vector-icons/Ionicons";
+import {MaterialCommunityIcons} from "@expo/vector-icons";
 
 const TAB_ICONS: Record<string, string> = {
   Home: "home-outline",
-  Search: "search-outline",
-  Cart: "cart-outline",
+  Analytics: "chart-pie",
+  Records: "cash",
   Favorites: "heart-outline",
-  Profile: "person-outline",
+  Profile: "account-outline",
 };
+// const TAB_ICONS: Record<string, string> = {
+//   Home: "home-outline",
+//   Search: "search-outline",
+//   Cart: "cart-outline",
+//   Favorites: "heart-outline",
+//   Profile: "account-outline",
+// };
 
 const TabItem = ({
   label,
@@ -49,7 +56,7 @@ const TabItem = ({
           { transform: [{ scale: scaleAnim }] },
         ]}
       >
-        <Ionicons
+        <MaterialCommunityIcons
           name={iconName}
           size={scale(22)}
           color={focused ? COLORS.background : COLORS.textSecondary}
@@ -109,8 +116,8 @@ const BottomTabBar: React.FC<BottomTabBarProps> = ({
 const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
-    backgroundColor: COLORS.surface,
-    borderTopWidth: 1,
+    backgroundColor: COLORS.background,
+    borderTopWidth: 0.2,
     borderTopColor: COLORS.border,
     paddingVertical: scale(14),
     paddingHorizontal: scale(8),

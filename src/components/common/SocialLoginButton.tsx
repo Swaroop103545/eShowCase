@@ -7,14 +7,17 @@ import { Ionicons } from '@expo/vector-icons';
 
 interface SocialLoginButtonProps {
   type: 'facebook' | 'google';
+  google?: boolean;
   onPress: () => void;
 }
 
-const SocialLoginButton: React.FC<SocialLoginButtonProps> = ({ type, onPress }) => (
+const SocialLoginButton: React.FC<SocialLoginButtonProps> = ({ type, google, onPress }) => {
+  return(
   <TouchableOpacity style={[styles.button, type === 'facebook' ? styles.facebook : styles.google]} onPress={onPress}>
+    <Ionicons name={google ? 'logo-google' : 'logo-facebook'} size={18} color={COLORS.surface} style={{marginRight: scale(8)}} />
     <Text style={styles.text}>{type.charAt(0).toUpperCase() + type.slice(1)}</Text>
   </TouchableOpacity>
-);
+)};
 
 const styles = StyleSheet.create({
   button: {
@@ -39,7 +42,7 @@ const styles = StyleSheet.create({
   },
   text: {
     ...TYPO.body,
-    color: COLORS.background,
+    color: COLORS.surface,
     fontWeight: 'bold',
   },
 });

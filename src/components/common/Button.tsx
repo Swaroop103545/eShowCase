@@ -3,6 +3,7 @@ import { TouchableOpacity, Text, StyleSheet, View, ActivityIndicator, StyleProp,
 import { COLORS } from '../../helpers/colors';
 import { TYPO } from '../../helpers/typography';
 import { scale } from '../../helpers/scale';
+import { Ionicons } from '@expo/vector-icons';
 
 interface ButtonProps {
   title: string;
@@ -10,10 +11,11 @@ interface ButtonProps {
   variant?: 'filled' | 'outline' | 'gradient';
   disabled?: boolean;
   loading?: boolean;
+  isTransacion?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
-const Button: React.FC<ButtonProps> = ({ title, onPress, variant = 'filled', disabled, loading, style }) => {
+const Button: React.FC<ButtonProps> = ({ title, onPress, variant = 'filled', disabled, isTransacion = false, loading, style }) => {
   const gradientStyle = variant === 'gradient' ? styles.gradient : {};
   return (
     <TouchableOpacity
@@ -25,7 +27,9 @@ const Button: React.FC<ButtonProps> = ({ title, onPress, variant = 'filled', dis
       {loading ? (
         <ActivityIndicator color={COLORS.background} />
       ) : (
+        <View style={{flexDirection: 'row', alignItems: 'center', gap: scale(8)}}>
         <Text style={[styles.text, variant === 'outline' && { color: COLORS.background }]}>{title}</Text>
+        </View>
       )}
     </TouchableOpacity>
   );
@@ -33,8 +37,8 @@ const Button: React.FC<ButtonProps> = ({ title, onPress, variant = 'filled', dis
 
 const styles = StyleSheet.create({
   base: {
-    height: scale(54),
-    borderRadius: scale(27),
+    height: scale(40),
+    borderRadius: scale(10),
     justifyContent: 'center',
     alignItems: 'center',
     marginVertical: scale(8),
@@ -57,8 +61,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.disabled,
   },
   text: {
-    ...TYPO.body,
-    color: COLORS.background,
+    ...TYPO.tiny,
+    color: COLORS.black,
     fontWeight: 'bold',
   },
 });

@@ -9,14 +9,14 @@ interface SearchBarProps {
   value: string;
   onChangeText: (text: string) => void;
   placeholder?: string;
-  onNotificationPress?: () => void;
+  onCalendarPress?: () => void;
 }
 
 const SearchBar: React.FC<SearchBarProps> = ({ 
   value, 
   onChangeText, 
   placeholder = "Search products",
-  onNotificationPress 
+  onCalendarPress 
 }) => {
   return (
     <View style={styles.container}>
@@ -30,11 +30,10 @@ const SearchBar: React.FC<SearchBarProps> = ({
           placeholderTextColor={COLORS.textSecondary}
         />
       </View>
-      {onNotificationPress && (
-        <TouchableOpacity style={styles.notificationButton} onPress={onNotificationPress}>
+      {onCalendarPress && (
+        <TouchableOpacity style={styles.notificationButton} onPress={onCalendarPress}>
           <View style={styles.notificationIcon}>
-            <Ionicons name='notifications' size={18}/>
-            <View style={styles.notificationDot} />
+            <Ionicons name='calendar-outline' size={18}/>
           </View>
         </TouchableOpacity>
       )}
@@ -52,7 +51,7 @@ const styles = StyleSheet.create({
   searchContainer: {
     flex: 1,
     backgroundColor: COLORS.surface,
-    borderRadius: scale(25),
+    borderRadius: scale(10),
     paddingHorizontal: scale(16),
     height: scale(50),
     alignItems: 'center',
@@ -66,16 +65,16 @@ const styles = StyleSheet.create({
   },
   notificationButton: {
     marginLeft: scale(12),
-    width: scale(40),
-    height: scale(40),
-    borderRadius: scale(20),
+    width: scale(50),
+    height: scale(50),
+    borderRadius: scale(10),
     backgroundColor: COLORS.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
   notificationIcon: {
-    width: scale(24),
-    height: scale(24),
+    width: scale(30),
+    height: scale(30),
     borderRadius: scale(12),
     alignItems: 'center',
     justifyContent: 'center',

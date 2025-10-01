@@ -11,10 +11,13 @@ interface InputProps {
   error?: string;
   secureTextEntry?: boolean;
   icon?: React.ReactNode;
+  keyboard?: Keyboard;
+  isMultiline?: boolean;
   onIconPress?: () => void;
   style?: any;
 }
 
+type Keyboard = 'default' | 'numeric'
 const Input: React.FC<InputProps> = ({
   value,
   onChangeText,
@@ -22,12 +25,14 @@ const Input: React.FC<InputProps> = ({
   error,
   secureTextEntry,
   icon,
+  keyboard,
+  isMultiline,
   onIconPress,
   style,
 }) => {
   return (
-    <View style={{ marginBottom: scale(16), ...style }}>
-      <View style={[styles.container, error && styles.errorBorder]}>
+    <View style={{...style }}>
+      <View style={[styles.container, error && styles.errorBorder, {...style}]}>
         <TextInput
           style={styles.input}
           value={value}
@@ -35,6 +40,8 @@ const Input: React.FC<InputProps> = ({
           placeholder={placeholder}
           placeholderTextColor={COLORS.textSecondary}
           secureTextEntry={secureTextEntry}
+          keyboardType={keyboard}
+          multiline={isMultiline}
         />
         {icon && (
           <TouchableOpacity onPress={onIconPress} style={styles.iconContainer}>

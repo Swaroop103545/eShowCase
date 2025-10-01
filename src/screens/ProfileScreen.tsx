@@ -7,14 +7,16 @@ import {
   TouchableOpacity,
   ScrollView,
   Image,
+  SectionList,
 } from "react-native";
 import { useAppSelector, useAppDispatch } from "../store/hooks";
 import { updateProfile, logout } from "../store/authSlice";
 import { COLORS } from "../helpers/colors";
 import { scale } from "../helpers/scale";
-import { Header, CustomModal } from "../components";
-import { Ionicons, MaterialIcons } from "@expo/vector-icons";
+import { Header, CustomModal, CustomCard } from "../components";
+import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { TYPO } from "../helpers/typography";
 
 const ProfileScreen = ({ navigation }: any) => {
   const dispatch = useAppDispatch();
@@ -55,110 +57,90 @@ const ProfileScreen = ({ navigation }: any) => {
 
   };
 
-  const stats = [
+  const ProfileData = [
     {
-      id: 1,
-      title: "Orders",
-      icon: <MaterialIcons name="shopping-bag" size={scale(24)} color={COLORS.primary} />,
-      count: 12,
+      title: 'Preferences',
+      data: [
+        { id: '1', title: 'Currency', subTitle: 'INR', icon: 'currency-rupee' },
+        { id: '2', title: 'Appearance', subTitle: 'Dark', icon: 'brightness-7' },
+      ],
     },
     {
-      id: 2,
-      title: "Favorites",
-      icon: <Ionicons name="heart" size={scale(24)} color={COLORS.primary} />,
-      count: 8,
+      title: 'Security',
+      data: [
+        { id: '3', title: 'Change Password', icon: 'security' },
+      ],
     },
     {
-      id: 3,
-      title: "Notifications",
-      icon: <Ionicons name="notifications" size={scale(24)} color={COLORS.primary} />,
-      count: 3,
+      title: 'Data',
+      data: [
+        { id: '4', title: 'Export Data', subTitle: 'PDF', icon: 'file-pdf-box' },
+      ],
     },
   ];
+  
 
   return (
-    <SafeAreaView>
+    <SafeAreaView style={{flex: 1, backgroundColor: COLORS.background}}>
       <Header
         title="Profile"
+        isHeader
         isBack
-        rightButtons={[
-          {
-            icon: "notifications",
-            onPress: () => console.log("Notofication Pressed"),
-            color: COLORS.primary,
-          },
-        ]}
-        customStyles={{
-          height: scale(80),
-        }}
+        // rightButtons={[
+        //   {
+        //     icon: "notifications",
+        //     onPress: () => console.log("Notofication Pressed"),
+        //     color: COLORS.primary,
+        //   },
+        // ]}
       />
-      <ScrollView
-        contentContainerStyle={styles.container}
-        showsVerticalScrollIndicator={false}
-      >
+      
 
-        <View style={styles.profilePicContainer}>
+      <ScrollView style={{paddingHorizontal: scale(14)}}>
+        <View style={{flexDirection: 'row', alignItems: 'center', gap: scale(10)}}>
+          <View>
           <Image
             source={{ uri: "https://i.pravatar.cc/150?img=12" }}
             style={styles.profilePic}
           />
-          <TouchableOpacity style={styles.editPicBtn}>
-            <Ionicons name="camera" size={scale(20)} color={COLORS.background} />
-          </TouchableOpacity>
+          </View>
+          <View>
+            <Text style={[TYPO.subheading, {color: COLORS.white, fontWeight: '800'}]}>Swaroop Prataparao</Text>
+            <Text style={[TYPO.small, {color: COLORS.white}]}>swaroop@email.com</Text>
+          </View>
         </View>
 
-        <View style={styles.card}>
-          <Text style={styles.label}>Name</Text>
-          {editMode ? (
-            <TextInput value={name} onChangeText={setName} style={styles.input} />
-          ) : (
-            <Text style={styles.value}>{user?.name}</Text>
+        <SectionList
+          sections={ProfileData}
+          keyExtractor={(item) => item.id}
+          renderItem={({ item }) => (
+            <CustomCard
+              title={item.title}
+              subTitle={item.subTitle}
+              icon={item.icon}
+              variant="profile"
+            />
           )}
-
-          <Text style={styles.label}>Email</Text>
-          {editMode ? (
-            <TextInput value={email} onChangeText={setEmail} style={styles.input} />
-          ) : (
-            <Text style={styles.value}>{user?.email}</Text>
-          )}
-
-          <TouchableOpacity
-            style={[
-              styles.button,
-              { backgroundColor: editMode ? COLORS.primary : COLORS.secondary },
-            ]}
-            onPress={editMode ? handleSave : () => setEditMode(true)}
-          >
-            <Text style={styles.buttonText}>
-              {editMode ? "Save" : "Edit Info"}
+          renderSectionHeader={({ section: { title } }) => (
+          <View style={{flexDirection: 'row', marginTop: scale(10), justifyContent: 'space-between', alignItems: 'center'}}>
+            <Text
+              style={[
+                TYPO.subheading,
+                {
+                  paddingVertical: scale(8),
+                  fontWeight: '700',
+                  fontSize: TYPO.body.fontSize,
+                  color: COLORS.surface,
+                },
+              ]}
+              >
+              {title}
             </Text>
-          </TouchableOpacity>
-        </View>
-
-        <View style={styles.statsContainer}>
-          {stats.map((item) => (
-            <TouchableOpacity key={item.id} style={styles.statCard}>
-              <View style={styles.statIcon}>{item.icon}</View>
-              <Text style={styles.statCount}>{item.count}</Text>
-              <Text style={styles.statTitle}>{item.title}</Text>
-            </TouchableOpacity>
-          ))}
-        </View>
-
-        <TouchableOpacity
-          style={[styles.button, { backgroundColor: COLORS.error, marginTop: scale(24) }]}
-          onPress={handleLogout}
-        >
-          <Text style={styles.buttonText}>Logout</Text>
-        </TouchableOpacity>
-
-        <CustomModal
-          visible={modalVisible}
-          type={modalType}
-          title={modalTitle}
-          message={modalMessage}
-          onClose={() => setModalVisible(false)}
+          </View>
+          )}
+          contentContainerStyle={{ paddingHorizontal: scale(10) }}
         />
+
       </ScrollView>
     </SafeAreaView>
   );
@@ -169,97 +151,13 @@ const styles = StyleSheet.create({
     padding: scale(16),
     backgroundColor: COLORS.background,
   },
-  profilePicContainer: {
-    alignSelf: "center",
-    marginVertical: scale(24),
-  },
+  
   profilePic: {
-    width: scale(120),
-    height: scale(120),
-    borderRadius: scale(60),
+    width: scale(60),
+    height: scale(60),
+    borderRadius: scale(30),
     borderWidth: 2,
     borderColor: COLORS.primary,
-  },
-  editPicBtn: {
-    position: "absolute",
-    bottom: 0,
-    right: 0,
-    backgroundColor: COLORS.primary,
-    padding: scale(8),
-    borderRadius: scale(20),
-    borderWidth: 1,
-    borderColor: COLORS.background,
-  },
-  card: {
-    backgroundColor: COLORS.surface,
-    borderRadius: scale(16),
-    padding: scale(16),
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  label: {
-    fontSize: scale(12),
-    color: COLORS.textSecondary,
-    marginTop: scale(12),
-  },
-  value: {
-    fontSize: scale(16),
-    fontWeight: "600",
-    color: COLORS.text,
-    marginTop: scale(4),
-  },
-  input: {
-    fontSize: scale(16),
-    borderBottomWidth: 1,
-    borderColor: COLORS.border,
-    paddingVertical: scale(4),
-    marginTop: scale(4),
-    color: COLORS.text,
-  },
-  button: {
-    paddingVertical: scale(12),
-    borderRadius: scale(12),
-    alignItems: "center",
-    marginTop: scale(24),
-  },
-  buttonText: {
-    color: COLORS.background,
-    fontWeight: "700",
-    fontSize: scale(16),
-  },
-  statsContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginTop: scale(24),
-  },
-  statCard: {
-    flex: 1,
-    alignItems: "center",
-    backgroundColor: COLORS.surface,
-    padding: scale(16),
-    marginHorizontal: scale(4),
-    borderRadius: scale(16),
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 3,
-    elevation: 2,
-  },
-  statIcon: {
-    marginBottom: scale(8),
-  },
-  statCount: {
-    fontSize: scale(18),
-    fontWeight: "700",
-    color: COLORS.text,
-  },
-  statTitle: {
-    fontSize: scale(12),
-    color: COLORS.textSecondary,
-    marginTop: scale(4),
   },
 });
 
